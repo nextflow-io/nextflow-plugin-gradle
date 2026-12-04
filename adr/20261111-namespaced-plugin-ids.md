@@ -147,7 +147,7 @@ Options A3 and B5.
 - Format: `[<namespace>/]<name>`, with at most one `/`.
 - Unscoped IDs are not changed. `nf-foo` and `myorg/nf-foo` are different plugins, unless `nf-foo` moved into `myorg`.
 - The namespace is optional until the registry turns enforcement on.
-- The registry owns the naming rules for a namespaced ID. The namespace follows the registry namespace rule (`^[a-z0-9]([a-z0-9-]{1,62}[a-z0-9])?$`). The name follows the current plugin name rule. Unscoped IDs keep their current rules, so no existing plugin is refused.
+- The registry owns the naming rules for a namespaced ID. The namespace follows the registry namespace rule (`^[a-z0-9][a-z0-9-]{1,62}[a-z0-9]$`). The name follows the current plugin name rule. Unscoped IDs keep their current rules, so no existing plugin is refused.
 - The ID is used as is in config (`plugins { id 'myorg/nf-foo@1.0.0' }`), in `include from 'plugin/myorg/nf-foo'`, in `nextflow plugin myorg/nf-foo:<cmd>` and in `Plugin-Dependencies`.
 - `nf-core` is a protected namespace: nobody can publish `nf-core/...` plugins.
 - `nextflow-io` and `seqera` are not protected. They are already claimed in production. Core and open-source plugins go in `nextflow-io`. Seqera plugins, such as `xpack`, go in `seqera`.
@@ -212,7 +212,7 @@ See the ADR in the registry repository.
 
 - A new optional setting: `nextflowPlugin { namespace = 'myorg' }`.
 - The plugin ID is `<namespace>/<project.name>`, or `project.name` when no namespace is set.
-- `validate()` checks `namespace` with the registry namespace rule (`^[a-z0-9]([a-z0-9-]{1,62}[a-z0-9])?$`). The current check on `project.name` does not change.
+- `validate()` checks `namespace` with the registry namespace rule (`^[a-z0-9][a-z0-9-]{1,62}[a-z0-9]$`). The current check on `project.name` does not change.
 - The MANIFEST has `Plugin-Id: <project.name>`, and `Plugin-Namespace: <namespace>` when a namespace is set. `Plugin-Id` never contains `/`.
 - The plugin ID is used for the release request (`id` in the JSON body of `POST v1/plugins/release`) and the log messages.
 - The local install task (`installPlugin`) copies the plugin to `plugins/<namespace>~<project.name>-<version>`, the same layout as the Nextflow store.

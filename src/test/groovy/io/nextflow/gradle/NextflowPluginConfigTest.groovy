@@ -300,7 +300,7 @@ class NextflowPluginConfigTest extends Specification {
         noExceptionThrown()
 
         where:
-        NS << ['myorg', 'a1-b', '']
+        NS << ['myorg', 'a1-b', 'abc', 'a' * 64, '']
     }
 
     def "should refuse an invalid namespace"() {
@@ -315,10 +315,10 @@ class NextflowPluginConfigTest extends Specification {
 
         then:
         RuntimeException ex = thrown()
-        ex.message == "nextflowPlugin.namespace '${NS}' is invalid. Namespaces have 1 or 3 to 64 characters: lowercase letters, numbers and '-', and cannot start or end with '-'"
+        ex.message == "nextflowPlugin.namespace '${NS}' is invalid. A namespace must have 3 to 64 characters (lowercase letters, numbers and '-') and cannot start or end with '-'"
 
         where:
-        NS << ['MyOrg', '-org', 'org-', 'my_org', 'a/b', 'ab', 'a' * 65]
+        NS << ['MyOrg', '-org', 'org-', 'my_org', 'a/b', 'a', 'ab', 'a' * 65]
     }
 
     def "should pass with all valid configuration including edge cases"() {
